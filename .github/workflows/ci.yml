@@ -13,19 +13,16 @@ permissions:
   contents: read
 
 jobs:
-  lint:
-    runs-on: macos-latest
+  # One job on the Intel pool: macOS arm64 runners often were not available.
+  check:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - name: Swift version
         run: swift --version
       - name: Format check
         run: swift format lint --strict -r Package.swift Sources Tests
-
-  test:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v5
       - name: Build
         run: swift build
       - name: Test
