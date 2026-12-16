@@ -13,9 +13,9 @@ permissions:
   contents: read
 
 jobs:
-  # One job, so each run needs only one macOS runner (they are often scarce).
+  # One job on the Intel pool: macOS arm64 runners often were not available.
   check:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
