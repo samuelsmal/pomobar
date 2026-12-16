@@ -13,19 +13,16 @@ permissions:
   contents: read
 
 jobs:
-  lint:
+  # One job, so each run needs only one macOS runner (they are often scarce).
+  check:
     runs-on: macos-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - name: Swift version
         run: swift --version
       - name: Format check
         run: swift format lint --strict -r Package.swift Sources Tests
-
-  test:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v5
       - name: Build
         run: swift build
       - name: Test
