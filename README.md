@@ -13,7 +13,9 @@ Custom timers of any length (1–600 min) show a purple bar. When one ends, the 
 for 10 s and then stays full purple until you start something new. No break follows.
 Start them from the menu ("Custom timer") or from Alfred (below).
 
-When a phase ends, the bar flashes between the old and the new colour for about 10 s.
+When a phase ends, the bar flashes between the old and the new colour for about 10 s,
+and a glow in the new colour pulses three times around the edge of every screen
+(click-through, hidden from screen sharing).
 The next phase starts automatically. Click the bar for Start/Pause, Skip phase, Reset and Quit.
 
 ## Build and run

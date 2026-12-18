@@ -9,6 +9,7 @@ final class AppModel {
 
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var lastTick = Date()
+    @ObservationIgnored private let glow = GlowController()
 
     init() {
         let timer = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
@@ -71,7 +72,9 @@ final class AppModel {
     private func tick() {
         let now = Date()
         // Wall-clock delta, so time asleep is counted on wake.
+        let before = state
         state.advance(by: now.timeIntervalSince(lastTick))
+        if let color = Glow.color(before: before, after: state) { glow.show(color) }
         lastTick = now
         flashOn = state.isFlashing ? !flashOn : false
     }
