@@ -86,11 +86,37 @@ private struct GlowView: View {
 
     var body: some View {
         TimelineView(.animation) { context in
-            Rectangle()
-                .strokeBorder(color, lineWidth: 28)
-                .blur(radius: 14)
-                .opacity(Glow.opacity(at: context.date.timeIntervalSince(start)))
+            ZStack {
+                edge(.top, from: .top, to: .bottom)
+                edge(.bottom, from: .bottom, to: .top)
+                edge(.leading, from: .leading, to: .trailing)
+                edge(.trailing, from: .trailing, to: .leading)
+            }
+            .opacity(Glow.opacity(at: context.date.timeIntervalSince(start)))
         }
         .ignoresSafeArea()
+    }
+
+    /// A band along one screen edge: full colour at the border, clear towards the centre.
+    private func edge(_ side: Edge, from start: UnitPoint, to end: UnitPoint) -> some View {
+        let gradient = LinearGradient(colors: [color, color.opacity(0)], startPoint: start, endPoint: end)
+        let horizontal = side == .top || side == .bottom
+        return
+            gradient
+            .frame(width: horizontal ? nil : Self.bandWidth, height: horizontal ? Self.bandWidth : nil)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: Alignment(side))
+    }
+
+    private static let bandWidth: CGFloat = 40
+}
+
+extension Alignment {
+    fileprivate init(_ edge: Edge) {
+        switch edge {
+        case .top: self = .top
+        case .bottom: self = .bottom
+        case .leading: self = .leading
+        case .trailing: self = .trailing
+        }
     }
 }

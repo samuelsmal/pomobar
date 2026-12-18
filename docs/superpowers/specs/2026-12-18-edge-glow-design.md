@@ -12,7 +12,7 @@ signal that is visible from the side of the eye, on the whole screen, without bl
   all) and then goes away. It does not follow the 10 s menu bar flash.
 - Colour: the colour of the phase that comes next (red work, green short break,
   blue long break); purple when a custom timer is done.
-- Thickness about 14 pt, strongest at the screen edge and fading towards the centre.
+- A band about 40 pt wide along each edge: full colour at the screen border, fading to clear towards the centre (gradient, no blur).
 - Clicks and keys pass through. The glow never takes focus.
 - Shows on all Spaces and over apps in full-screen mode.
 - Hidden from screen sharing and recordings (`NSWindow.sharingType = .none`).
