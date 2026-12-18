@@ -2,7 +2,7 @@ import AppKit
 import PomobarCore
 
 extension BarColor {
-    fileprivate var nsColor: NSColor {
+    var nsColor: NSColor {
         switch self {
         case .red: .systemRed
         case .green: .systemGreen
