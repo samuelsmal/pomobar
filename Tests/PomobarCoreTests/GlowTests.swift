@@ -75,6 +75,13 @@ final class GlowTests: XCTestCase {
         XCTAssertNil(glow(&s, advance: 0.5))
     }
 
+    func testWakeDuringFlashGlowsOnce() {
+        var s = running()
+        s.advance(by: 1500)  // flash from work starts
+        XCTAssertEqual(glow(&s, advance: 400), .red)  // sleep in the flash, past the break end
+        XCTAssertNil(glow(&s, advance: 0.5))
+    }
+
     func testOpacityCurve() {
         XCTAssertEqual(Glow.opacity(at: 0), 0, accuracy: 1e-9)
         XCTAssertEqual(Glow.opacity(at: 0.5), 1, accuracy: 1e-9)
